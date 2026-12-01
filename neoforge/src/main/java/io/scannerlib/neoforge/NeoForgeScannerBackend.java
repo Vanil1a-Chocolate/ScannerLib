@@ -2,8 +2,9 @@ package io.scannerlib.neoforge;
 
 import io.scannerlib.api.AnnotationHit;
 import io.scannerlib.api.ScanFilter;
-import io.scannerlib.api.ScanRequest;
-import io.scannerlib.api.ScannerBackend;
+import io.scannerlib.spi.ScanRequest;
+import io.scannerlib.spi.ScanRequests;
+import io.scannerlib.spi.ScannerBackend;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforgespi.language.IModFileInfo;
 import net.neoforged.neoforgespi.language.IModInfo;
@@ -39,10 +40,7 @@ public final class NeoForgeScannerBackend implements ScannerBackend {
         if (requests == null || requests.isEmpty()) {
             return List.of();
         }
-        Map<String, ScanFilter> filters = new LinkedHashMap<>();
-        for (ScanRequest request : requests) {
-            filters.merge(request.annotationClassName(), request.filter(), ScanFilter::merge);
-        }
+        Map<String, ScanFilter> filters = ScanRequests.merge(requests);
 
         ensureBuilt();
         List<AnnotationHit> result = new ArrayList<>();

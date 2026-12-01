@@ -3,8 +3,10 @@ plugins {
     id 'maven-publish'
 }
 
-version = scannerlib_version
-group = 'io.scannerlib'
+description = 'Pure-Java API and scan engine for ScannerLib.'
+ext.pomName = 'ScannerLib API'
+version = mod_version
+group = mod_group_id
 
 base {
     archivesName = 'scannerlib-api'
@@ -13,14 +15,71 @@ base {
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
     withSourcesJar()
+    withJavadocJar()
 }
 
 repositories {
     mavenCentral()
 }
 
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes(
+                'Implementation-Title': 'ScannerLib API',
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': 'ScannerLib'
+        )
+    }
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+    }
+}
+
+tasks.register('verifyJar') {
+    dependsOn tasks.named('jar')
+    doLast {
+        def jarFile = tasks.named('jar', Jar).get().archiveFile.get().asFile
+        def required = [
+                'io/scannerlib/api/AnnotationScan.class',
+                'io/scannerlib/spi/ScannerBackend.class',
+                'io/scannerlib/internal/ScanEngine.class'
+        ]
+        def forbidden = ['net/minecraft/', 'net/neoforged/', 'net/fabricmc/', 'org/objectweb/asm/']
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            required.each { entry ->
+                if (zip.getEntry(entry) == null) {
+                    throw new GradleException("${jarFile.name} is missing ${entry}")
+                }
+            }
+            zip.entries().each { entry ->
+                if (forbidden.any { entry.name.startsWith(it) }) {
+                    throw new GradleException("${jarFile.name} contains forbidden entry ${entry.name}")
+                }
+            }
+        }
+    }
+}
+tasks.named('check') {
+    dependsOn 'verifyJar'
 }
 
 publishing {
@@ -36,3 +95,5 @@ publishing {
         }
     }
 }
+
+apply from: rootProject.file('gradle/publishing.gradle')

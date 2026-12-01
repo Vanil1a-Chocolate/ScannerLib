@@ -4,9 +4,9 @@ import io.scannerlib.api.AnnotationHit;
 import io.scannerlib.api.AnnotationIndex;
 import io.scannerlib.api.ScanAnnotations;
 import io.scannerlib.api.ScanFilter;
-import io.scannerlib.api.ScanRequest;
-import io.scannerlib.api.ScannerBackend;
-import io.scannerlib.api.ScannerPlatform;
+import io.scannerlib.spi.ScanRequest;
+import io.scannerlib.spi.ScannerBackend;
+import io.scannerlib.spi.ScannerPlatform;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;

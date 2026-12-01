@@ -1,6 +1,6 @@
 package io.scannerlib.fabric;
 
-import io.scannerlib.api.ScannerPlatform;
+import io.scannerlib.spi.ScannerPlatform;
 import net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint;
 
 /**

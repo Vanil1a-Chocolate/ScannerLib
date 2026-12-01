@@ -1,8 +1,12 @@
-package io.scannerlib.api;
+package io.scannerlib.spi;
+
+import io.scannerlib.api.ScanFilter;
 
 /**
  * One annotation type requested from a scanner backend, together with its
  * class-name filter.
+ *
+ * @since 1.1.0
  */
 public record ScanRequest(String annotationClassName, ScanFilter filter) {
     public ScanRequest {

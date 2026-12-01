@@ -4,6 +4,8 @@ plugins {
     id 'net.neoforged.gradle.userdev' version '7.1.21'
 }
 
+description = 'NeoForge loader backend for ScannerLib.'
+ext.pomName = 'ScannerLib NeoForge'
 version = mod_version
 group = mod_group_id
 
@@ -16,14 +18,23 @@ java {
     withSourcesJar()
 }
 
-sourceSets.main.java.srcDir(rootProject.file('api/src/main/java'))
-
 repositories {
     mavenCentral()
     maven { url 'https://maven.neoforged.net/releases' }
 }
 
+configurations {
+    embeddedApi {
+        canBeConsumed = false
+        canBeResolved = true
+    }
+}
+
 dependencies {
+    compileOnly project(':api')
+    embeddedApi project(':api')
+    testImplementation project(':api')
+
     implementation "net.neoforged:neoforge:${neo_version}"
 }
 
@@ -32,6 +43,7 @@ tasks.withType(ProcessResources).configureEach {
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
@@ -48,6 +60,57 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+tasks.named('jar', Jar) {
+    dependsOn project(':api').tasks.named('jar')
+    from({ configurations.embeddedApi.collect { zipTree(it) } }) {
+        exclude 'META-INF/MANIFEST.MF', 'META-INF/LICENSE'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes(
+                'Implementation-Title': 'ScannerLib NeoForge',
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': 'ScannerLib'
+        )
+    }
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+    }
+}
+
+tasks.named('sourcesJar', Jar) {
+    from project(':api').sourceSets.main.allSource
+}
+
+tasks.register('verifyJar') {
+    dependsOn tasks.named('jar')
+    doLast {
+        def jarFile = tasks.named('jar', Jar).get().archiveFile.get().asFile
+        def required = [
+                'io/scannerlib/api/AnnotationScan.class',
+                'io/scannerlib/spi/ScannerBackend.class',
+                'io/scannerlib/internal/ScanEngine.class',
+                'io/scannerlib/neoforge/ScannerLibNeoForge.class'
+        ]
+        def forbidden = ['net/minecraft/', 'net/neoforged/', 'io/anno/', 'io/scannerlib/test/']
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            required.each { entry ->
+                if (zip.getEntry(entry) == null) {
+                    throw new GradleException("${jarFile.name} is missing ${entry}")
+                }
+            }
+            zip.entries().each { entry ->
+                if (forbidden.any { entry.name.startsWith(it) }) {
+                    throw new GradleException("${jarFile.name} contains forbidden entry ${entry.name}")
+                }
+            }
+        }
+    }
+}
+tasks.named('check') {
+    dependsOn 'verifyJar'
+}
+
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
@@ -61,3 +124,5 @@ publishing {
         }
     }
 }
+
+apply from: rootProject.file('gradle/publishing.gradle')

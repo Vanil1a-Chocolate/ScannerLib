@@ -16,6 +16,11 @@ repo/
 run/
 runs/
 logs/
+.fabric/
 
 # Generated caches
 src/generated/resources/.cache/
+*.log
+hs_err_pid*
+*.hprof
+.DS_Store

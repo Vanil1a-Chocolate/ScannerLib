@@ -12,8 +12,8 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.1",
-    "scannerlib": ">=1.1.0"
+    "fabricloader": "${fabric_loader_range}",
+    "minecraft": "1.21.1",
+    "scannerlib": ">=${scannerlib_version}"
   }
 }

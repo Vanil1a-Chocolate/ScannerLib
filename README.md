@@ -1,15 +1,21 @@
 # ScannerLib
 
+[English](README.en.md) | 简体中文
+
 一个跨加载器的注解扫描底层模组。它只负责**发现注解并建立全局索引**，不包含物品、方块、注册表或 datagen 逻辑。
 
-当前支持：
-
-| 加载器 | Minecraft | Java | 产物 |
-| --- | --- | --- | --- |
-| NeoForge | 1.21.1 | 21 | `scannerlib-neoforge` |
-| Fabric | 1.21.1 | 21 | `scannerlib-fabric` |
-
 统一 Mod ID：`scannerlib`
+
+## 兼容性
+
+| ScannerLib | Minecraft | NeoForge | Fabric Loader | Java |
+| --- | --- | --- | --- | --- |
+| 1.1.0 | 1.21.1 | 21.1.0+ | 0.15.11+ | 21+ |
+
+- Minecraft 只支持 **1.21.1**。1.21.2+ 的映射和加载器 API 不同，需要单独构建，不能靠放宽版本范围解决。
+- NeoForge 在 **21.1.222** 上完成运行验证，声明范围覆盖整个 21.1.x。
+- Fabric 在 **0.15.11** 和 **0.16.14** 上完成运行验证。
+- 加载器只使用对应版本的稳定 API；版本范围见 `gradle.properties`。
 
 ## 特性
 
@@ -26,7 +32,7 @@
 ## 架构
 
 ```
-scannerlib-api          # 纯 Java API + 通用扫描引擎
+scannerlib-api          # 纯 Java API + SPI + 通用扫描引擎
       ↑
 scannerlib-neoforge     # ModFileScanData 后端 + @Mod 入口
 scannerlib-fabric       # ASM 扫描 mod roots + preLaunch 入口
@@ -34,9 +40,36 @@ scannerlib-fabric       # ASM 扫描 mod roots + preLaunch 入口
 
 - `scannerlib-api` 不依赖 Minecraft、NeoForge 或 Fabric Loader。
 - 各加载器 jar **自包含** API 与通用引擎，运行时只需要安装对应加载器的 jar。
-- 加载器入口负责安装后端，查询代码完全一致。
+- 加载器入口只负责安装后端，查询代码完全一致。
+
+包边界：
+
+| 包 | 面向 | 稳定性 |
+| --- | --- | --- |
+| `io.scannerlib.api` | 模组作者 | major 内保持源码兼容 |
+| `io.scannerlib.spi` | 加载器实现者 | minor 可能演进 |
+| `io.scannerlib.internal` | ScannerLib 内部 | 无保证 |
+
+## 项目结构
+
+```
+api/                    # 公共 API、SPI、扫描引擎
+neoforge/               # NeoForge 后端
+fabric/                 # Fabric ASM 后端
+test-neoforge/          # NeoGradle 集成测试 mod
+test-fabric/            # 独立 Loom 集成测试 mod
+docs/                   # 架构与发布文档
+```
 
 ## 安装
+
+### 下载
+
+从 [GitHub Releases](../../releases) 下载对应加载器的 jar：
+
+- `scannerlib-neoforge-1.1.0.jar` → 放入 NeoForge 的 `mods/`
+- `scannerlib-fabric-1.1.0.jar` → 放入 Fabric 的 `mods/`
+- `scannerlib-api-1.1.0.jar` → **仅开发用，不要放入 `mods/`**
 
 ### 产物
 
@@ -46,7 +79,7 @@ io.scannerlib:scannerlib-neoforge:1.1.0     # NeoForge mod
 io.scannerlib:scannerlib-fabric:1.1.0       # Fabric mod
 ```
 
-发布到本地：
+当前只发布 GitHub Release jar，不发布公共 Maven 仓库。本地开发可以发布到 Maven Local：
 
 ```bash
 gradlew.bat :api:publishToMavenLocal
@@ -101,8 +134,8 @@ dependencies {
 ```json
 {
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.1",
+    "fabricloader": ">=0.15.11",
+    "minecraft": "1.21.1",
     "scannerlib": ">=1.1.0"
   }
 }
@@ -226,7 +259,7 @@ AnnotationIndex index = AnnotationScan.index();
 ```
 
 - 第一次调用时让加载器后端扫描所有模组，之后返回缓存。
-- 正常启动时加载器入口也会预热索引。
+- 加载器入口只安装后端；NeoForge 和 Fabric 都是懒加载，第一次查询时扫描。
 - 可以在 `RegisterEvent`、`FMLCommonSetupEvent`、Fabric initializer、datagen 等阶段查询。
 
 ```java
@@ -377,13 +410,14 @@ Fabric 没有 `ModFileScanData`，所以：
 
 ```bash
 gradlew.bat build
+gradlew.bat test
 gradlew.bat :api:build
 gradlew.bat :neoforge:build
 gradlew.bat :fabric:build
 gradlew.bat :test-neoforge:build
 ```
 
-发布：
+本地发布（开发用）：
 
 ```bash
 gradlew.bat :api:publishToMavenLocal
@@ -395,23 +429,37 @@ Fabric 游戏内验证是一个独立 Gradle 工程：
 
 ```bash
 cd test-fabric
+gradlew.bat build
 gradlew.bat runServer
+
+# 额外验证 0.16.14 兼容性
+gradlew.bat runServer -PtestFabricLoaderVersion=0.16.14
 ```
 
-它使用 Fabric Loom 1.10.5、Gradle 8.13、Fabric Loader 0.16.14。
+它使用 Fabric Loom 1.10.5、Gradle 8.13，默认编译/运行在 Fabric Loader 0.15.11 上。
+
+## 发布
+
+当前发布方式是本地 Git 提交 + GitHub Release jar，流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
 ## 验证状态
 
 已在本机验证：
 
-- 根工程 `gradlew.bat build` 通过
-- Fabric 类扫描单元测试通过
-- NeoForge `runServer` 启动成功：
+- 根工程 `gradlew.bat clean build` 通过，`verifyJar` 通过
+- API 单元测试通过：
+  - `ScanFilterTest`
+  - `ScanRequestsTest`
+  - `ScanEngineTest`
+- Fabric 单元测试通过：
+  - `ClassFileScannerTest`
+  - `ModRootResolverTest`
+- NeoForge `runServer`（21.1.222）启动成功：
   - 索引 1 种注解、2 个使用点
   - `raw=null` + `resolved=default`
   - `raw=explicit-value` + `resolved=explicit-value`
   - `excluded` 包中的注解没有被索引
-- Fabric `runServer` 启动成功：
+- Fabric `runServer`（Loader 0.15.11 和 0.16.14）启动成功：
   - 索引 1 种注解、2 个使用点
   - 默认值和显式值均正确读取
   - `excluded` 包中的注解没有被索引

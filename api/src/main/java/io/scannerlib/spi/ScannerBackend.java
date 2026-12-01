@@ -1,4 +1,6 @@
-package io.scannerlib.api;
+package io.scannerlib.spi;
+
+import io.scannerlib.api.AnnotationHit;
 
 import java.util.Collection;
 import java.util.List;
@@ -9,6 +11,12 @@ import java.util.Set;
  * discovered from every loaded mod, with raw values normalized to plain Java
  * types (class values become class-name strings, arrays become lists, enums
  * become constant-name strings).
+ *
+ * <p>This is a service-provider interface for loader integrations, not the
+ * consumer-facing API. Mods should use {@code io.scannerlib.api.AnnotationScan}
+ * instead.</p>
+ *
+ * @since 1.1.0
  */
 public interface ScannerBackend {
     String loaderName();

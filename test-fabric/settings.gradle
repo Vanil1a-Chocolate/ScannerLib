@@ -6,4 +6,11 @@ pluginManagement {
     }
 }
 
+def parentProperties = new Properties()
+file('../gradle.properties').withInputStream { parentProperties.load(it) }
+
+gradle.ext.scannerlibVersion = parentProperties.getProperty('mod_version')
+gradle.ext.fabricLoaderVersion = parentProperties.getProperty('fabric_loader_version')
+gradle.ext.fabricLoaderRange = parentProperties.getProperty('fabric_loader_range')
+
 rootProject.name = 'scannerlib-test-fabric'

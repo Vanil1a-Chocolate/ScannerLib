@@ -2,18 +2,17 @@ package io.scannerlib.fabric;
 
 import io.scannerlib.api.AnnotationHit;
 import io.scannerlib.api.ScanFilter;
-import io.scannerlib.api.ScanRequest;
-import io.scannerlib.api.ScannerBackend;
+import io.scannerlib.spi.ScanRequest;
+import io.scannerlib.spi.ScanRequests;
+import io.scannerlib.spi.ScannerBackend;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -40,9 +39,9 @@ public final class FabricScannerBackend implements ScannerBackend {
             return List.of();
         }
 
-        Map<String, ScanFilter> filters = new LinkedHashMap<>();
-        for (ScanRequest request : requests) {
-            filters.merge(request.annotationClassName(), request.filter(), ScanFilter::merge);
+        Map<String, ScanFilter> filters = ScanRequests.merge(requests);
+        if (filters.isEmpty()) {
+            return List.of();
         }
 
         List<AnnotationHit> hits = new ArrayList<>();
@@ -52,7 +51,7 @@ public final class FabricScannerBackend implements ScannerBackend {
             if (BUILTIN_MODS.contains(modId) || !seenModIds.add(modId)) {
                 continue;
             }
-            for (Path root : rootsFor(mod)) {
+            for (Path root : ModRootResolver.rootsFor(mod)) {
                 try {
                     int before = hits.size();
                     ClassFileScanner.scanRoot(root, modId, filters, hits);
@@ -64,50 +63,6 @@ public final class FabricScannerBackend implements ScannerBackend {
             }
         }
         return hits;
-    }
-
-    private static Set<Path> rootsFor(ModContainer mod) {
-        Set<Path> roots = new LinkedHashSet<>();
-        for (Path path : mod.getRootPaths()) {
-            addRoot(roots, path);
-        }
-        for (Path path : mod.getOrigin().getPaths()) {
-            addRoot(roots, path);
-        }
-
-        // Fabric Loom source mods expose only build/resources/main as their root.
-        // Add the sibling classes directory so development environments are scanned too.
-        List<Path> discovered = new ArrayList<>(roots);
-        for (Path root : discovered) {
-            addRoot(roots, devClassesRoot(root, "java"));
-            addRoot(roots, devClassesRoot(root, "kotlin"));
-        }
-        return roots;
-    }
-
-    private static void addRoot(Set<Path> roots, Path path) {
-        if (path == null || path.equals(path.getRoot())) {
-            return;
-        }
-        if (Files.isDirectory(path) || (Files.isRegularFile(path) && path.toString().endsWith(".jar"))) {
-            roots.add(path);
-        }
-    }
-
-    private static Path devClassesRoot(Path root, String language) {
-        if (!Files.isDirectory(root) || root.getFileName() == null || !"main".equals(root.getFileName().toString())) {
-            return null;
-        }
-        Path resources = root.getParent();
-        if (resources == null || resources.getFileName() == null || !"resources".equals(resources.getFileName().toString())) {
-            return null;
-        }
-        Path build = resources.getParent();
-        if (build == null) {
-            return null;
-        }
-        Path classes = build.resolve("classes").resolve(language).resolve("main");
-        return Files.isDirectory(classes) ? classes : null;
     }
 
     @Override

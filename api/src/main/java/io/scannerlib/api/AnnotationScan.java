@@ -34,6 +34,9 @@ public final class AnnotationScan {
         synchronized (LOCK) {
             if (index == null) {
                 index = ScanEngine.scan();
+                LOGGER.info(() -> "[ScannerLib] Indexed " + index.scannedAnnotationNames().size()
+                        + " annotation types, " + index.totalHits() + " usages from "
+                        + index.modIds().size() + " mods");
                 callbacks = List.copyOf(WAITERS);
                 WAITERS.clear();
             }

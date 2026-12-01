@@ -1,0 +1,29 @@
+def repo = project.findProperty('github_repo') ?: 'OWNER/scannerlib'
+
+publishing {
+    publications.withType(MavenPublication).configureEach {
+        pom {
+            name = project.findProperty('pomName') ?: project.name
+            description = project.description ?: 'ScannerLib'
+            url = "https://github.com/${repo}"
+            licenses {
+                license {
+                    name = 'MIT License'
+                    url = 'https://opensource.org/licenses/MIT'
+                    distribution = 'repo'
+                }
+            }
+            developers {
+                developer {
+                    id = 'yueju'
+                    name = 'yueju'
+                }
+            }
+            scm {
+                connection = "scm:git:git://github.com/${repo}.git"
+                developerConnection = "scm:git:ssh://github.com/${repo}.git"
+                url = "https://github.com/${repo}"
+            }
+        }
+    }
+}

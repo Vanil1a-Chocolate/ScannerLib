@@ -5,7 +5,7 @@
   "name": "${mod_name}",
   "description": "Generic annotation scanning library for Fabric. Scans mod roots once and exposes a loader-neutral annotation index.",
   "authors": [
-    "ScannerLib"
+    "yueju"
   ],
   "license": "${mod_license}",
   "environment": "*",
@@ -15,8 +15,8 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.1",
+    "fabricloader": "${fabric_loader_range}",
+    "minecraft": "${minecraft_version}",
     "java": ">=21"
   }
 }

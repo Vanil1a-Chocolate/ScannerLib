@@ -1,8 +1,15 @@
-package io.scannerlib.api;
+package io.scannerlib.spi;
+
+import io.scannerlib.api.AnnotationScan;
 
 /**
  * Holds the active loader backend. The loader implementation must install it
  * before any mod calls {@link AnnotationScan#index()}.
+ *
+ * <p>This is a service-provider hook for loader integrations, not the
+ * consumer-facing API.</p>
+ *
+ * @since 1.1.0
  */
 public final class ScannerPlatform {
     private static volatile ScannerBackend backend;
