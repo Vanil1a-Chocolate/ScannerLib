@@ -1,0 +1,38 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+version = scannerlib_version
+group = 'io.scannerlib'
+
+base {
+    archivesName = 'scannerlib-api'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = 'scannerlib-api'
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url = file("${project.projectDir}/repo")
+        }
+    }
+}

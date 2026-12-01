@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "scannerlib_test",
+  "version": "${version}",
+  "name": "ScannerLib Fabric Test Mod",
+  "description": "Smoke test mod for ScannerLib on Fabric.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.scannerlib.test.fabric.ScannerLibTestFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "scannerlib": ">=1.1.0"
+  }
+}

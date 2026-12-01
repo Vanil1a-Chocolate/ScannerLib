@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+out/
+repo/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Loader run dirs
+run/
+runs/
+logs/
+
+# Generated caches
+src/generated/resources/.cache/
