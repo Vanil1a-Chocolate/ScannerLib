@@ -1,4 +1,4 @@
-def repo = project.findProperty('github_repo') ?: 'OWNER/scannerlib'
+def repo = project.findProperty('github_repo') ?: 'Vanil1a-Chocolate/ScannerLib'
 
 publishing {
     publications.withType(MavenPublication).configureEach {
@@ -15,8 +15,9 @@ publishing {
             }
             developers {
                 developer {
-                    id = 'yueju'
-                    name = 'yueju'
+                    id = 'Vanil1a-Chocolate'
+                    name = '香子兰 (Vanilla)'
+                    url = 'https://github.com/Vanil1a-Chocolate'
                 }
             }
             scm {

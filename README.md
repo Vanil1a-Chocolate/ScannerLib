@@ -477,3 +477,5 @@ gradlew.bat runServer -PtestFabricLoaderVersion=0.16.14
 ## 许可
 
 MIT
+
+作者：香子兰 (Vanilla)

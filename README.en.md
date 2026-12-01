@@ -473,3 +473,5 @@ Verified locally:
 ## License
 
 MIT
+
+Author: Vanilla (香子兰)

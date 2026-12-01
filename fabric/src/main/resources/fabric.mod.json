@@ -5,7 +5,7 @@
   "name": "${mod_name}",
   "description": "Generic annotation scanning library for Fabric. Scans mod roots once and exposes a loader-neutral annotation index.",
   "authors": [
-    "yueju"
+    "香子兰 (Vanilla)"
   ],
   "license": "${mod_license}",
   "environment": "*",

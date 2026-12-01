@@ -27,6 +27,7 @@
 - NeoForge 依赖范围放宽到 `[21.1.0,)`。
 - Fabric Loader 最低版本设为 `0.15.11`，并在 0.15.11 / 0.16.14 上验证。
 - 版本号统一由根 `gradle.properties` 的 `mod_version` 管理。
+- 统一作者信息为 `香子兰 (Vanilla)` / `Vanil1a-Chocolate`，并设置 GitHub 仓库地址。
 - Gradle wrapper 改为官方分发地址并加入 SHA-256 校验。
 
 ### 说明

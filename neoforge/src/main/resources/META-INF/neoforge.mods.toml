@@ -6,7 +6,7 @@ license="${mod_license}"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-authors="yueju"
+authors="香子兰 (Vanilla)"
 logoFile="icon.png"
 description='''
 Generic annotation scanning library for NeoForge.
