@@ -21,6 +21,12 @@
 - Fabric 在 **0.15.11** 和 **0.16.14** 上完成运行验证。
 - 加载器只使用对应版本的稳定 API；版本范围见 `gradle.properties`。
 
+### 游戏内描述
+
+- NeoForge 模组列表通过 `assets/scannerlib/lang/zh_cn.json` 中的 `fml.menu.mods.info.description.scannerlib` 显示中文。
+- Fabric 通过 Mod Menu 的 `modmenu.descriptionTranslation.scannerlib` 显示中文；未安装 Mod Menu 时使用 `fabric.mod.json` 的英文描述。
+- 英文是 fallback，中文客户端会自动切换。
+
 ## 特性
 
 - **一次扫描，全局共享**：每个加载器后端只扫描一次所有已加载模组，查询走缓存。

@@ -1,0 +1,3 @@
+{
+  "fml.menu.mods.info.description.scannerlib": "Generic annotation scanning library for NeoForge. Scans every loaded mod once and exposes an immutable annotation index through a loader-neutral API."
+}

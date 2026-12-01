@@ -1,0 +1,4 @@
+{
+  "modmenu.descriptionTranslation.scannerlib": "通用注解扫描库。扫描所有已加载模组一次，并通过与加载器无关的 API 提供不可变注解索引。",
+  "modmenu.summaryTranslation.scannerlib": "跨加载器注解扫描库。"
+}

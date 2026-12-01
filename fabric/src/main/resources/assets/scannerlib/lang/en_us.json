@@ -1,0 +1,4 @@
+{
+  "modmenu.descriptionTranslation.scannerlib": "Generic annotation scanning library for Fabric. Scans mod roots once and exposes a loader-neutral annotation index.",
+  "modmenu.summaryTranslation.scannerlib": "Cross-loader annotation scanning library."
+}
