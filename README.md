@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon/scannerlib-icon-cyan-128.png" width="112" alt="ScannerLib icon">
+</p>
+
 # ScannerLib
 
 [English](README.en.md) | 简体中文

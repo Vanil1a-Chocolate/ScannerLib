@@ -7,6 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="yueju"
+logoFile="icon.png"
 description='''
 Generic annotation scanning library for NeoForge.
 ScannerLib scans every loaded mod once and exposes an immutable annotation index

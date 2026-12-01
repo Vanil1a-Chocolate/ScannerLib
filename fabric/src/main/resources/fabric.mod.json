@@ -9,6 +9,7 @@
   ],
   "license": "${mod_license}",
   "environment": "*",
+  "icon": "assets/scannerlib/icon.png",
   "entrypoints": {
     "preLaunch": [
       "io.scannerlib.fabric.ScannerLibFabric"

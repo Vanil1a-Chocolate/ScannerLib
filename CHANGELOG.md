@@ -15,6 +15,7 @@
 - 新增 `verifyJar` 任务，检查 loader jar 是否包含完整 API/SPI/引擎类。
 - 新增可复现归档、jar manifest 元数据、`META-INF/LICENSE`。
 - 新增中英双语 README、架构文档和发布文档。
+- 新增项目图标与可复现生成脚本（`assets/icon/`）。
 - 新增 GitHub Actions build / release workflow。
 
 ### 变更

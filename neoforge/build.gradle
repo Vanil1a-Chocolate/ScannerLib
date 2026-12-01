@@ -90,7 +90,8 @@ tasks.register('verifyJar') {
                 'io/scannerlib/api/AnnotationScan.class',
                 'io/scannerlib/spi/ScannerBackend.class',
                 'io/scannerlib/internal/ScanEngine.class',
-                'io/scannerlib/neoforge/ScannerLibNeoForge.class'
+                'io/scannerlib/neoforge/ScannerLibNeoForge.class',
+                'icon.png'
         ]
         def forbidden = ['net/minecraft/', 'net/neoforged/', 'io/anno/', 'io/scannerlib/test/']
         new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
