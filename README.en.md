@@ -21,12 +21,6 @@ Mod ID: `scannerlib`
 - Fabric runtime verification was done on **0.15.11** and **0.16.14**.
 - Only stable loader APIs are used.
 
-### In-game description
-
-- NeoForge localizes the mod-list description through `fml.menu.mods.info.description.scannerlib` in `assets/scannerlib/lang/zh_cn.json`.
-- Fabric uses Mod Menu's `modmenu.descriptionTranslation.scannerlib`; without Mod Menu, the English `fabric.mod.json` description is shown.
-- English is the fallback; Chinese clients switch automatically.
-
 ## Features
 
 - **Scan once, share globally**: each loader backend scans all loaded mods once; queries use a cached index.
@@ -68,7 +62,7 @@ neoforge/               # NeoForge backend
 fabric/                 # Fabric ASM backend
 test-neoforge/          # NeoGradle integration test mod
 test-fabric/            # standalone Loom integration test mod
-docs/                   # architecture and release docs
+docs/                   # architecture docs
 ```
 
 ## Installation
@@ -443,10 +437,6 @@ cd test-fabric
 ```
 
 It uses Fabric Loom 1.10.5, Gradle 8.13, and defaults to Fabric Loader 0.15.11.
-
-## Release
-
-Releases are currently local Git commits plus GitHub Release jars. See [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Verification status
 

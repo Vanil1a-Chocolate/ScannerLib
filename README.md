@@ -21,12 +21,6 @@
 - Fabric 在 **0.15.11** 和 **0.16.14** 上完成运行验证。
 - 加载器只使用对应版本的稳定 API；版本范围见 `gradle.properties`。
 
-### 游戏内描述
-
-- NeoForge 模组列表通过 `assets/scannerlib/lang/zh_cn.json` 中的 `fml.menu.mods.info.description.scannerlib` 显示中文。
-- Fabric 通过 Mod Menu 的 `modmenu.descriptionTranslation.scannerlib` 显示中文；未安装 Mod Menu 时使用 `fabric.mod.json` 的英文描述。
-- 英文是 fallback，中文客户端会自动切换。
-
 ## 特性
 
 - **一次扫描，全局共享**：每个加载器后端只扫描一次所有已加载模组，查询走缓存。
@@ -68,7 +62,7 @@ neoforge/               # NeoForge 后端
 fabric/                 # Fabric ASM 后端
 test-neoforge/          # NeoGradle 集成测试 mod
 test-fabric/            # 独立 Loom 集成测试 mod
-docs/                   # 架构与发布文档
+docs/                   # 架构文档
 ```
 
 ## 安装
@@ -447,10 +441,6 @@ gradlew.bat runServer -PtestFabricLoaderVersion=0.16.14
 ```
 
 它使用 Fabric Loom 1.10.5、Gradle 8.13，默认编译/运行在 Fabric Loader 0.15.11 上。
-
-## 发布
-
-当前发布方式是本地 Git 提交 + GitHub Release jar，流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
 ## 验证状态
 
